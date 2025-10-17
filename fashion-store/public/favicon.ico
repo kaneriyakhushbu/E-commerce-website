@@ -1,0 +1,51 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="faviconGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#FFD700" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Simplified hanger icon for favicon -->
+  <g>
+    <path
+      d="M14 8 Q14 6 16 6 Q18 6 18 8"
+      stroke="url(#faviconGold)"
+      stroke-width="2"
+      fill="none"
+    />
+    <path
+      d="M12 10 L20 10"
+      stroke="url(#faviconGold)"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M12 10 Q10 11 9 14"
+      stroke="url(#faviconGold)"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M20 10 Q22 11 23 14"
+      stroke="url(#faviconGold)"
+      stroke-width="2"
+      stroke-linecap="round"
+      fill="none"
+    />
+  </g>
+  
+  <!-- L letter -->
+  <text
+    x="16"
+    y="24"
+    font-family="Inter, sans-serif"
+    font-size="12"
+    font-weight="700"
+    fill="url(#faviconGold)"
+    text-anchor="middle"
+  >
+    L
+  </text>
+</svg>

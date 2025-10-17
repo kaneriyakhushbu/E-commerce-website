@@ -1,0 +1,27 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700" />
+      <stop offset="50%" stop-color="#FFA500" />
+      <stop offset="100%" stop-color="#FF8C00" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Simplified Hanger Icon for Favicon -->
+  <g>
+    <!-- Hanger Hook -->
+    <path d="M14 8 Q14 6 16 6 Q18 6 18 8" stroke="url(#goldGradient)" stroke-width="2" fill="none"/>
+    
+    <!-- Main Hanger Bar -->
+    <path d="M12 10 L20 10" stroke="url(#goldGradient)" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- Left Shoulder -->
+    <path d="M12 10 Q10 11 9 14" stroke="url(#goldGradient)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    
+    <!-- Right Shoulder -->
+    <path d="M20 10 Q22 11 23 14" stroke="url(#goldGradient)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  </g>
+  
+  <!-- L initial -->
+  <text x="16" y="24" font-family="Inter, sans-serif" font-size="8" font-weight="700" fill="url(#goldGradient)" text-anchor="middle">L</text>
+</svg>

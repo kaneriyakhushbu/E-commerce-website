@@ -1,0 +1,109 @@
+<svg viewBox="0 0 180 50" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="animatedGoldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD700" />
+      <stop offset="50%" stop-color="#FFA500" />
+      <stop offset="100%" stop-color="#FF8C00" />
+    </linearGradient>
+    <linearGradient id="animatedTextGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="100%" stop-color="#2a2a2a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Animated Hanger Icon -->
+  <g>
+    <!-- Hanger Hook with fade-in animation -->
+    <path
+      d="M22 12 Q22 8 25 8 Q28 8 28 12"
+      stroke="url(#animatedGoldGradient)"
+      stroke-width="3"
+      fill="none"
+      opacity="0"
+    >
+      <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.5s" />
+    </path>
+    
+    <!-- Main Hanger Bar with scale animation -->
+    <path
+      d="M18 16 L32 16"
+      stroke="url(#animatedGoldGradient)"
+      stroke-width="4"
+      stroke-linecap="round"
+      opacity="0"
+      transform-origin="25 16"
+    >
+      <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.3s" />
+      <animateTransform 
+        attributeName="transform" 
+        type="scale" 
+        values="0.8;1.1;1;1" 
+        dur="3s" 
+        begin="0.3s"
+      />
+    </path>
+    
+    <!-- Left Shoulder -->
+    <path
+      d="M18 16 Q15 18 13 22"
+      stroke="url(#animatedGoldGradient)"
+      stroke-width="3"
+      stroke-linecap="round"
+      fill="none"
+      opacity="0"
+    >
+      <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.7s" />
+    </path>
+    
+    <!-- Right Shoulder -->
+    <path
+      d="M32 16 Q35 18 37 22"
+      stroke="url(#animatedGoldGradient)"
+      stroke-width="3"
+      stroke-linecap="round"
+      fill="none"
+      opacity="0"
+    >
+      <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="0.7s" />
+    </path>
+  </g>
+
+  <!-- Brand Text with staggered animation -->
+  <g>
+    <text
+      x="55"
+      y="22"
+      font-family="Inter, -apple-system, sans-serif"
+      font-size="16"
+      font-weight="600"
+      fill="url(#animatedTextGradient)"
+      opacity="0"
+    >
+      LUXE
+      <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1s" />
+    </text>
+    <text
+      x="55"
+      y="35"
+      font-family="Inter, -apple-system, sans-serif"
+      font-size="11"
+      font-weight="300"
+      fill="url(#animatedGoldGradient)"
+      letter-spacing="0.1em"
+      opacity="0"
+    >
+      FASHION
+      <animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1.3s" />
+    </text>
+  </g>
+
+  <!-- Animated Accent Dots -->
+  <circle cx="140" cy="18" r="1.5" fill="#D4AF37" opacity="0">
+    <animate attributeName="opacity" values="0;1;0.7;1;0" dur="3s" begin="1.8s" />
+    <animate attributeName="r" values="1.5;2;1.5" dur="2s" begin="1.8s" repeatCount="1" />
+  </circle>
+  <circle cx="148" cy="28" r="1" fill="#FFD700" opacity="0">
+    <animate attributeName="opacity" values="0;1;0.7;1;0" dur="3s" begin="2.1s" />
+    <animate attributeName="r" values="1;1.5;1" dur="2s" begin="2.1s" repeatCount="1" />
+  </circle>
+</svg>
