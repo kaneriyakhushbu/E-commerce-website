@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useCallback } from "react"
+import { useState, useCallback, memo, useMemo } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -13,7 +13,19 @@ import { Logo } from "@/components/shared/logo"
 
 const navItems = ["Products", "Men", "Women", "Kids", "Contact"]
 
-export function Navbar() {
+const NavItem = memo(({ item }: { item: string }) => (
+  <Link 
+    key={item} 
+    href={`/${item.toLowerCase()}`} 
+    className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+  >
+    {item}
+  </Link>
+))
+
+NavItem.displayName = 'NavItem'
+
+export const Navbar = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
   const [showDropdown, setShowDropdown] = useState(false)
@@ -35,6 +47,21 @@ export function Navbar() {
   const toggleDropdown = useCallback(() => setShowDropdown(prev => !prev), [])
   const closeDropdown = useCallback(() => setShowDropdown(false), [])
   const closeMenu = useCallback(() => setIsMenuOpen(false), [])
+  
+  const handleLogout = useCallback(() => {
+    userLogout()
+    closeDropdown()
+  }, [userLogout, closeDropdown])
+  
+  const handleMobileLogout = useCallback(() => {
+    userLogout()
+    closeMenu()
+  }, [userLogout, closeMenu])
+
+  const navItemsElements = useMemo(() => 
+    navItems.map(item => <NavItem key={item} item={item} />), 
+    []
+  )
 
   return (
     <nav className="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
@@ -44,11 +71,7 @@ export function Navbar() {
           <Logo href="/" />
 
           <div className="hidden md:flex items-center space-x-1">
-            {navItems.map(item => (
-              <Link key={item} href={`/${item.toLowerCase()}`} className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
-                {item}
-              </Link>
-            ))}
+            {navItemsElements}
           </div>
 
           <div className="hidden lg:flex flex-1 max-w-sm mx-8">
@@ -84,7 +107,7 @@ export function Navbar() {
                           <ShoppingBag className="w-4 h-4" />
                           <span>Orders</span>
                         </Link>
-                        <button onClick={() => { userLogout(); closeDropdown(); }} className="flex items-center space-x-2 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded w-full text-left">
+                        <button onClick={handleLogout} className="flex items-center space-x-2 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded w-full text-left">
                           <LogOut className="w-4 h-4" />
                           <span>Logout</span>
                         </button>
@@ -162,7 +185,7 @@ export function Navbar() {
               {isAuthenticated ? (
                 <div className="flex items-center justify-between px-3 py-2 bg-green-100 dark:bg-green-900/30 rounded">
                   <span>{user?.name}</span>
-                  <Button size="sm" onClick={() => { userLogout(); closeMenu(); }}>
+                  <Button size="sm" onClick={handleMobileLogout}>
                     <LogOut className="w-4 h-4" />
                   </Button>
                 </div>
@@ -184,4 +207,6 @@ export function Navbar() {
       </div>
     </nav>
   )
-}
+})
+
+Navbar.displayName = 'Navbar'
